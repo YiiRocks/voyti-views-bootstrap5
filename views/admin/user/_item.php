@@ -111,11 +111,9 @@ echo Html::div()
                             ->class('btn', 'btn-sm', 'btn-outline-secondary', 'dropdown-toggle')
                             ->attribute('data-bs-toggle', 'dropdown')
                             ->attribute('aria-expanded', 'false'),
-                        Html::tag(
-                            'ul',
-                            implode('', array_map(static fn(Stringable $item): string => (string) $item, $menuItems)),
-                            ['class' => 'dropdown-menu dropdown-menu-end'],
-                        )->encode(false),
+                        Html::ul()
+                            ->items(...$menuItems)
+                            ->class('dropdown-menu', 'dropdown-menu-end'),
                     ),
             ),
     );
